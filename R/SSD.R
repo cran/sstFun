@@ -1,0 +1,74 @@
+#' @title mid-run average estimation of the SSD
+#'
+#' @description Estimates the SSD with the mid-run estimates method
+#' (Levitt, 1971; Wetherill & Levitt, 1965). To this end, the average mid-point
+#' of every second run is used (per participant) to compute the average SSD.
+#' @import dplyr
+#' @import cli
+#' @param dat a dataframe containing id, ssd, trial_type
+#' @param participant Name of the column containing the participant identifier.
+#' @param trial_type the column that reflects the current trial type (stop vs. go)
+#' @param ssd Name of the column containing the current stop signal delay
+#' @param stop_value prevents silent failing, coding of stop trials
+#' @param every_second boolean use every second run or use all (full) runs
+#' @return a dataframe containing an estimate of the SSD and the number of runs
+#' used to calculate the SSD
+#' @examples
+#' dat <- data.frame(
+#'   id = 1,
+#'   trial_type = "stop",
+#'   ssd = rep(c(100, 150, 200, 150, 100), 10)
+#' )
+#' mid_run_avg(dat, participant = id, trial_type = trial_type, ssd = ssd)
+#' mid_run_avg(dat, participant = id, trial_type = trial_type, ssd = ssd, every_second = FALSE)
+#' @export
+mid_run_avg <- function(dat,
+                        participant = id,
+                        trial_type = trial_type,
+                        ssd = ssd,
+                        stop_value = "stop",
+                        every_second = TRUE) {
+  cols <- c(
+    participant = rlang::as_name(rlang::enquo(participant)),
+    trial_type  = rlang::as_name(rlang::enquo(trial_type)),
+    ssd         = rlang::as_name(rlang::enquo(ssd))
+  )
+
+  if (!is.data.frame(dat)) {
+    cli::cli_abort("{.arg dat} must be a data frame, not {.cls {class(dat)}}.")
+  }
+
+  bad_cols <- cols[!cols %in% names(dat)]
+  if (length(bad_cols) > 0) {
+    rlang::abort(c(
+      "Column(s) not found in `dat`.",
+      x = paste0("`", names(bad_cols), "` -> `", bad_cols, "`"),
+      i = paste("Available:", paste(names(dat), collapse = ", "))
+    ))
+  }
+
+  return(dat |>
+    dplyr::group_by({{ participant }}) |>
+    dplyr::filter({{ trial_type }} == stop_value) |>
+    dplyr::filter(is.na({{ ssd }} - dplyr::lag({{ ssd }})) | {{ ssd }} != dplyr::lag({{ ssd }})) |>
+    dplyr::mutate(
+      step_in = {{ ssd }} - dplyr::lag({{ ssd }}),
+      step_out = dplyr::lead({{ ssd }}) - {{ ssd }},
+      extrema = dplyr::case_when(
+        step_in > 0 & step_out < 0 ~ "max",
+        step_in < 0 & step_out > 0 ~ "min",
+        is.na(step_in) ~ "start",
+        TRUE ~ "other"
+      )
+    ) |>
+    dplyr::filter(extrema != "other") |>
+    dplyr::mutate(
+      run_id  = dplyr::row_number(),
+      use_run = if (every_second) run_id %% 2 == 0 else extrema != "start",
+      run_avg = dplyr::if_else(use_run, ({{ ssd }} + dplyr::lead({{ ssd }})) / 2, NA_real_)
+    ) |>
+    dplyr::summarise(
+      mid_run_estimate = mean(run_avg, na.rm = TRUE),
+      n_runs = sum(!is.na(run_avg))
+    ))
+}

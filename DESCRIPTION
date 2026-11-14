@@ -1,0 +1,28 @@
+Package: sstFun
+Version: 1.0.0
+Date: 2026-10-28
+Title: Estimating Stop Signal Reaction Times and Stop Signal Delay
+Authors@R: c(
+    person(given = "Samuel", family = "Sonntag", email="samuel.sonntag@uni-tuebingen.de", role = c("cre", "aut"), comment = c(ORCID = "0009-0006-7270-7242")),
+    person(given = "Carolin", family = "Dudschig", email="carolin.dudschig@uni-tuebingen.de", role = c("aut"), comment = c(ORCID = "0000-0002-7041-7798")),
+    person(given = "Ian G", family = "Mackenzie", email="ian.mackenzie@uni-tuebingen.de", role = c("aut"), comment = c(ORCID = "0000-0001-8950-9601"))
+    )
+Description: Helper functions for estimating the SSRT (stop signal reaction 
+  time) in a Stop-Signal Task based on Verbruggen et al. (2019)
+  <doi:10.7554/eLife.46323> and a mid-run estimates method for computing the
+  mean SSD (stop signal delay) based on Levitt (1971) <doi:10.1121/1.1912375>.
+Maintainer: Samuel Sonntag <samuel.sonntag@uni-tuebingen.de>
+License: MIT + file LICENSE
+RoxygenNote: 7.3.3
+Encoding: UTF-8
+Depends: R (>= 4.1.0)
+Imports: cli, dplyr, utils, rlang
+URL: https://github.com/sonntasa/sstFun
+NeedsCompilation: no
+Packaged: 2026-10-29 11:53:08 UTC; sonntaghimself
+Author: Samuel Sonntag [cre, aut] (ORCID:
+    <https://orcid.org/0009-0006-7270-7242>),
+  Carolin Dudschig [aut] (ORCID: <https://orcid.org/0000-0002-7041-7798>),
+  Ian G Mackenzie [aut] (ORCID: <https://orcid.org/0000-0001-8950-9601>)
+Repository: CRAN
+Date/Publication: 2026-11-14 08:00:02 UTC
