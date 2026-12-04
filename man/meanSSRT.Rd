@@ -11,45 +11,54 @@ meanSSRT(
   corr = corr,
   ssd = ssd,
   rt = rt,
-  RTexc = FALSE,
-  RTrep = FALSE,
-  ErrExc = FALSE,
-  RTmin = 100,
-  RTmax = 600,
-  mid_run = TRUE
+  rt_max = 600,
+  replace_slow = TRUE,
+  err_exc = FALSE,
+  mid_run = FALSE,
+  return_full = FALSE,
+  trial_labels = c(stop = "stop", go = "go")
 )
 }
 \arguments{
-\item{dat}{a dataframe with one row per trial.}
+\item{dat}{a dataframe with one row per trial, containing id, trial_type, a
+correct code, the SSD per trial and the RT.}
 
-\item{participant}{column containing the participant identifier.}
+\item{participant}{column containing the personal identifier.}
 
 \item{trial_type}{column containing the trial type ("go" vs. "stop").}
 
-\item{corr}{logical column, \code{TRUE} if the trial was correct.}
+\item{corr}{boolean that reflects whether the current trial is Correct
+(e.g. whether they correctly responded to go trials and omitted responses
+on stop trials.)}
 
-\item{ssd}{column containing the stop-signal delay.}
+\item{ssd}{column containing the SSD.}
 
 \item{rt}{column containing the reaction times.}
 
-\item{RTexc}{logical; if \code{TRUE}, go trials with RTs outside
-\verb{[RTmin, RTmax]} are excluded from the mean go RT.}
+\item{rt_max}{a single number (in ms). Go RTs slower than this value count
+as slow and are replaced when \code{replace_slow = TRUE}. It has no effect
+otherwise. The default is an absolute cutoff, so adjust it for populations
+with slower responses.}
 
-\item{RTrep}{logical; if \code{TRUE}, go-omissions are replaced with the
-RTmax value.}
+\item{replace_slow}{logical; if \code{TRUE}, go omissions and go RTs slower than
+\code{rt_max} are replaced by the participant's slowest correct go RT that is not
+slow. If \code{FALSE}, omissions are ignored and slow RTs are kept as they are.}
 
-\item{ErrExc}{logical; if \code{TRUE}, incorrect trials are excluded from the
+\item{err_exc}{logical; if TRUE, incorrect trials are excluded from the
 analysis}
 
-\item{RTmin, RTmax}{bounds of the RT window used when \code{RTexc = TRUE}.}
+\item{mid_run}{logical; if TRUE, the mid-run SSD estimate is used to
+estimate the SSRT, otherwise the mean SSD.}
 
-\item{mid_run}{logical; if \code{TRUE}, the mid-run SSD estimate is subtracted
-from the mean go RT, otherwise the mean SSD. The mid-run estimate is
-returned either way.}
+\item{return_full}{logical; if TRUE, the full data set is returned
+(e.g. for diagnostic purposes). Otherwise only participant id and SSRT are
+returned.}
+
+\item{trial_labels}{named character vector with elements go and stop}
 }
 \value{
-a dataframe with one row per participant: \code{meanRT}, \code{meanSSD},
-\code{mid_run_estimate}, \code{n_runs} and \code{SSRT}.
+a dataframe with one row per participant, containing the participant
+id and the SSRT. If return_full is set, the full data frame is returned.
 }
 \description{
 Estimates the SSRT with the mean method: mean go RT minus the

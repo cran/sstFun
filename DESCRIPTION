@@ -1,6 +1,6 @@
 Package: sstFun
-Version: 1.0.0
-Date: 2026-10-28
+Version: 2.0.0
+Date: 2026-12-04
 Title: Estimating Stop Signal Reaction Times and Stop Signal Delay
 Authors@R: c(
     person(given = "Samuel", family = "Sonntag", email="samuel.sonntag@uni-tuebingen.de", role = c("cre", "aut"), comment = c(ORCID = "0009-0006-7270-7242")),
@@ -16,13 +16,18 @@ License: MIT + file LICENSE
 RoxygenNote: 7.3.3
 Encoding: UTF-8
 Depends: R (>= 4.1.0)
-Imports: cli, dplyr, utils, rlang
+Imports: cli, dplyr (>= 1.1.0), utils, rlang, stats
 URL: https://github.com/sonntasa/sstFun
+Suggests: testthat (>= 3.2.0)
+Config/testthat/edition: 3
+LazyData: true
+BugReports: https://github.com/sonntasa/sstFun/issues
+Language: en-US
 NeedsCompilation: no
-Packaged: 2026-10-29 11:53:08 UTC; sonntaghimself
+Packaged: 2026-12-04 11:49:00 UTC; sonntaghimself
 Author: Samuel Sonntag [cre, aut] (ORCID:
     <https://orcid.org/0009-0006-7270-7242>),
   Carolin Dudschig [aut] (ORCID: <https://orcid.org/0000-0002-7041-7798>),
   Ian G Mackenzie [aut] (ORCID: <https://orcid.org/0000-0001-8950-9601>)
 Repository: CRAN
-Date/Publication: 2026-11-14 08:00:02 UTC
+Date/Publication: 2026-12-04 12:20:02 UTC
